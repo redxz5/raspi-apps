@@ -1,0 +1,8 @@
+[Unit]
+Description=Tell the uptime monitor the Pi is alive
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+Type=oneshot
+ExecStart=/bin/bash /opt/raspi/scripts/heartbeat.sh

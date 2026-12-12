@@ -44,6 +44,8 @@ and clone with `git@github.com:redxz5/raspi-apps.git` instead.
 - **Encrypted USB (if set up):** after a reboot run `sudo secure-usb unlock` (asks the passphrase)
   to mount it and start apps that need it. `sudo secure-usb lock` before unplugging.
 - **Logs:** `journalctl -u raspi-deploy -f`, `docker logs -f jellyfin`.
+- **Down alerts:** the Pi pings `HEALTHCHECK_URL` (from `.env`) every 5 min. A healthchecks.io
+  check with an ntfy integration pushes "down" to your phone when the pings stop, and "up" when they resume.
 
 ## What's in git vs. on the Pi
 

@@ -71,6 +71,11 @@ done
 if (( units_changed )); then
   log "systemd units changed, reloading"
   systemctl daemon-reload
+  # Start timers that were added to the repo since bootstrap.
+  for timer in "$REPO_DIR"/systemd/*.timer; do
+    name="$(basename "$timer")"
+    systemctl is-enabled -q "$name" || { log "enabling $name"; systemctl enable --now "$name"; }
+  done
 fi
 
 desired=()
