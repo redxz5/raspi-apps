@@ -1,0 +1,11 @@
+[Unit]
+Description=Serve one request of the raspi update page
+
+[Service]
+ExecStart=/bin/bash /opt/raspi/scripts/update-ui.sh
+StandardInput=socket
+StandardOutput=socket
+StandardError=journal
+RuntimeMaxSec=15
+NoNewPrivileges=yes
+PrivateTmp=yes

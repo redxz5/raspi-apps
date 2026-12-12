@@ -46,9 +46,9 @@ mkdir -p "$DATA_ROOT" "$MEDIA_ROOT"
 chown "$PUID:$PGID" "$DATA_ROOT"
 
 echo "==> Installing systemd units"
-cp "$INSTALL_DIR"/systemd/*.service "$INSTALL_DIR"/systemd/*.timer /etc/systemd/system/
+cp "$INSTALL_DIR"/systemd/*.service "$INSTALL_DIR"/systemd/*.timer "$INSTALL_DIR"/systemd/*.socket /etc/systemd/system/
 systemctl daemon-reload
-systemctl enable --now raspi-deploy.timer raspi-deploy-refresh.timer
+systemctl enable --now raspi-deploy.timer raspi-deploy-refresh.timer raspi-update-ui.socket
 
 # Convenience command: `sudo raspi-deploy [--force]`
 cat > /usr/local/bin/raspi-deploy <<EOF

@@ -1,0 +1,10 @@
+[Unit]
+Description=Web page with an "Update now" button for raspi apps (port 8099)
+
+[Socket]
+ListenStream=8099
+Accept=yes
+MaxConnections=8
+
+[Install]
+WantedBy=sockets.target

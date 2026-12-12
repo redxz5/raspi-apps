@@ -16,6 +16,13 @@
         description: Network-wide ad blocking
         siteMonitor: http://host.docker.internal:8081/admin
 
+- System:
+    - Update apps:
+        icon: mdi-update
+        href: http://{{HOMEPAGE_VAR_PI_HOST}}:8099
+        description: Re-pull images & redeploy
+        siteMonitor: http://host.docker.internal:8099
+
 - Books:
     - Calibre-Web:
         icon: calibre-web.png

@@ -61,7 +61,7 @@ touch "$STATE_FILE"
 
 # Keep installed systemd units in sync with the repo.
 units_changed=0
-for unit in "$REPO_DIR"/systemd/*.service "$REPO_DIR"/systemd/*.timer; do
+for unit in "$REPO_DIR"/systemd/*.service "$REPO_DIR"/systemd/*.timer "$REPO_DIR"/systemd/*.socket; do
   target="/etc/systemd/system/$(basename "$unit")"
   if ! cmp -s "$unit" "$target"; then
     cp "$unit" "$target"
@@ -71,9 +71,9 @@ done
 if (( units_changed )); then
   log "systemd units changed, reloading"
   systemctl daemon-reload
-  # Start timers that were added to the repo since bootstrap.
-  for timer in "$REPO_DIR"/systemd/*.timer; do
-    name="$(basename "$timer")"
+  # Start timers/sockets that were added to the repo since bootstrap.
+  for trigger in "$REPO_DIR"/systemd/*.timer "$REPO_DIR"/systemd/*.socket; do
+    name="$(basename "$trigger")"
     systemctl is-enabled -q "$name" || { log "enabling $name"; systemctl enable --now "$name"; }
   done
 fi

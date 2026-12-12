@@ -11,7 +11,8 @@ apps/<name>/requires-mount   optional: path that must be mounted (encrypted USB)
 scripts/deploy.sh            git pull + reconcile (run by systemd timer)
 scripts/bootstrap.sh         one-time Pi setup
 scripts/secure-usb.sh        encrypted USB: setup / unlock / lock / status
-systemd/                     timers: every 5 min + weekly image refresh
+scripts/update-ui.sh         "Update now" web page on port 8099
+systemd/                     timers: every 5 min + weekly image refresh; update page socket
 .env.example                 host-specific settings template (.env is gitignored)
 ```
 
@@ -36,6 +37,8 @@ and clone with `git@github.com:redxz5/raspi-apps.git` instead.
 - **Change something:** edit, commit, push. The Pi applies it within 5 minutes.
 - **Deploy now:** `sudo raspi-deploy` (or `--force` to redeploy everything and re-pull images).
 - **Upgrade an app:** bump its image tag in `compose.yaml` and push.
+- **Re-pull images now:** the "Update apps" tile on the dashboard (`http://<pi-host>:8099`)
+  has an "Update now" button that runs the weekly image refresh on demand and shows its log.
 - **Add an app:** create `apps/<name>/compose.yaml` and push. Use `${DATA_ROOT}/<name>/...`
   for its state and `ensure_dir` in `pre-deploy.sh` to create those dirs. Add a tile for it
   in `apps/homepage/config/services.yaml`.
